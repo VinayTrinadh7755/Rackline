@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: rackline-lite
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: EXTRACTION_PROVIDER
+        value: replay
+      - key: DEMO_MODE
+        value: "true"

@@ -1,0 +1,12 @@
+.git
+.venv
+*.db
+*.db-*
+.env
+data/generated
+**/__pycache__
+*.egg-info
+.coverage
+.pytest_cache
+.hypothesis
+.ruff_cache
