@@ -1,0 +1,11 @@
+*.db
+*.db-*
+.env
+.venv/
+__pycache__/
+*.egg-info/
+.coverage
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+data/generated/

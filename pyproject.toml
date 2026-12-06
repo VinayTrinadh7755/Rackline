@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rackline"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi", "uvicorn", "jinja2", "python-multipart", "pydantic-settings",
+    "sqlalchemy>=2,<3", "reportlab", "pypdfium2", "Pillow", "numpy",
+    "anthropic", "openai", "openpyxl", "markdown",
+    "pytest", "pytest-cov", "hypothesis", "ruff", "httpx",
+]
+
+[tool.setuptools.packages.find]
+include = ["rackline*"]
+
+[tool.setuptools.package-data]
+rackline = ["templates/*.html", "static/*", "extraction/prompts/*.txt", "generator/assets/*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
