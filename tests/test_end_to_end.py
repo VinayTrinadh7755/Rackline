@@ -1,4 +1,8 @@
+import json
+import os
 import shutil
+import subprocess
+import sys
 from decimal import Decimal
 from io import BytesIO
 from pathlib import Path
@@ -14,7 +18,16 @@ from rackline.config import Settings, get_settings
 from rackline.db import db_session, init_db, make_engine
 from rackline.extraction.providers.replay_provider import ReplayProvider
 from rackline.main import app
-from rackline.models import ExceptionItem, Extraction, Invoice, InvoiceLine, Load, RuleResult, VoiceNote
+from rackline.models import (
+    AuditEvent,
+    ExceptionItem,
+    Extraction,
+    Invoice,
+    InvoiceLine,
+    Load,
+    RuleResult,
+    VoiceNote,
+)
 from rackline.services.demo import measure, run_demo
 from rackline.services.reconcile import current_verdicts
 from rackline.services.resolve import revision
@@ -77,6 +90,12 @@ def test_all_planted_defects_and_negative_controls(seeded):
         assert db.scalar(select(func.count(Load.id))) == 30
         assert db.scalar(select(func.count(RuleResult.id))) == 32 * 8
         assert db.scalar(select(func.count(VoiceNote.id))) == 3
+        accepted = db.scalars(select(AuditEvent).where(AuditEvent.action == "LOAD_ACCEPTED")).all()
+        assert len(accepted) == 30
+        for event in accepted:
+            assert event.before_json == {"document_status": "EXTRACTED", "load_exists": False}
+            assert event.after_json["document_status"] == "ACCEPTED"
+            assert event.after_json["load_exists"] is True
         for control in truth["in_tolerance"]:
             line = db.scalar(select(InvoiceLine).join(Invoice).where(
                 Invoice.invoice_number == control["invoice_number"], InvoiceLine.bol_number == control["bol_number"],
@@ -89,6 +108,32 @@ def test_all_planted_defects_and_negative_controls(seeded):
     sessions.kw["bind"].dispose()
 
 
+def test_demo_cli_uses_the_existing_manifest_as_its_baseline(seeded, tmp_path):
+    settings, database, _, _ = seeded
+    for folder in ("fixtures", "cassettes"):
+        shutil.copytree(settings.data_dir / folder, tmp_path / folder)
+    copy = tmp_path / "validation.db"
+    shutil.copyfile(database, copy)
+    manifest = tmp_path / "fixtures" / "ground_truth.json"
+    expected = json.loads(manifest.read_text(encoding="utf-8"))
+    defect = expected["defects"][0]
+    defect["rule_code"] = "R001"
+    edited = json.dumps(expected).encode()
+    manifest.write_bytes(edited)
+
+    result = subprocess.run(
+        [sys.executable, "-m", "rackline.cli", "demo"],
+        env=os.environ | {"DATA_DIR": str(tmp_path), "DATABASE_URL": f"sqlite:///{copy.as_posix()}"},
+        capture_output=True,
+        text=True,
+        timeout=240,
+    )
+    assert result.returncode == 1
+    assert f"Missed R001: {defect['invoice_number']}, BOL {defect['bol_number']}" in result.stdout
+    assert "demo reconciliation did not match ground truth" in result.stderr
+    assert manifest.read_bytes() == edited
+
+
 def test_keyless_pages_filters_and_workbook(web):
     client, _, _ = web
     for url in ("/", "/exceptions", "/invoices/3", "/carriers", "/ask", "/benchmark"):
@@ -96,6 +141,13 @@ def test_keyless_pages_filters_and_workbook(web):
     assert client.get("/health").json()["db"] == "ok"
     filtered = client.get("/exceptions?severity=REVIEW&rule=R008", headers={"HX-Request": "true"})
     assert "8847328" in filtered.text and "8847321" not in filtered.text
+    critical = client.get("/exceptions?severity=critical")
+    assert critical.status_code == 200
+    assert critical.text == client.get("/exceptions?severity=CRITICAL").text
+    assert "8847321" in critical.text and "8847328" not in critical.text
+    invalid = client.get("/exceptions?severity=banana")
+    assert invalid.status_code == 422
+    assert "severity must be" in invalid.json()["detail"]
     assert client.get("/exceptions/999999").status_code == 404
     report = client.get("/reports/reconciliation.xlsx")
     assert report.status_code == 200

@@ -70,7 +70,7 @@ The extraction layer records what the scan appears to say, including missing val
 | Additional critical finding | 1, the deliberate extraction error corrected in the walkthrough |
 | Initial decisions | 19 approved, 1 approved with notes, 1 needs verification, 11 exceptions |
 | Initial rule records | 256, eight per invoice line |
-| Automated validation | 24 passing tests and 100% line coverage for `rackline/rules` |
+| Automated validation | 26 passing tests and 100% line coverage for `rackline/rules` |
 
 The 12 controls comprise two billed lines just inside tolerance and ten lines across two entirely clean invoices. An invoice defect counts as detected when the expected rule fails for the exact invoice number and BOL in [ground truth](data/fixtures/ground_truth.json). Measurement uses the first verdict for each rule and the first reconciliation event per line. Later manual corrections can change the current ledger without changing the baseline evaluation.
 
@@ -256,7 +256,7 @@ python -m rackline.cli demo
 make run
 ```
 
-Open [Rackline on localhost](http://localhost:8000). On Windows without Make, use `python -m uvicorn rackline.main:app` for the third command. The demo command generates the corpus, loads reference data, replays extraction, accepts the demonstration loads, reconciles invoices, and compares the ledger with ground truth. It exits unsuccessfully if it misses a planted case, flags a control, or produces unexpected disposition counts.
+Open [Rackline on localhost](http://localhost:8000). On Windows without Make, use `python -m uvicorn rackline.main:app` for the third command. The demo command generates the corpus, loads reference data, replays extraction, accepts the demonstration loads, and reconciles invoices. An existing ground-truth manifest is preserved and used as the comparison baseline. It exits unsuccessfully if it misses a planted case, flags a control, or produces unexpected disposition counts.
 
 ### Development and inspection commands
 

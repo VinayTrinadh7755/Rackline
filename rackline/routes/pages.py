@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from typing import get_args
 
 import markdown
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
@@ -12,6 +13,7 @@ from rackline.config import Settings, get_settings
 from rackline.db import db_session
 from rackline.models import Carrier, Document, ExceptionItem, Extraction, Invoice, InvoiceLine, Load
 from rackline.rules.registry import REGISTRY
+from rackline.rules.types import Severity
 from rackline.services.export import workbook_bytes
 from rackline.services.pipeline import diagnostics_paths
 from rackline.services.reconcile import current_verdicts, lock_writes, verdict_dollars
@@ -50,6 +52,9 @@ def home(request: Request, db: Session = Depends(db_session)):
 
 @router.get("/exceptions")
 def exceptions(request: Request, severity: str = "", rule: str = "", db: Session = Depends(db_session)):
+    severity = severity.strip().upper()
+    if severity and severity not in get_args(Severity):
+        raise HTTPException(422, detail="severity must be CRITICAL, WARNING, or REVIEW")
     result = queue(db, severity=severity, code=rule)
     name = "queue_rows" if request.headers.get("HX-Request") == "true" else "queue"
     return render(request, name, active="exceptions", rows=result, severity=severity,

@@ -73,8 +73,11 @@ def accept(db, extraction, actor=None):
     load = Load(**values, document_id=extraction.document_id, extraction_id=extraction.id,
                 accepted_by=actor or "auto")
     db.add(load)
-    db.get(Document, extraction.document_id).status = "ACCEPTED"
+    document = db.get(Document, extraction.document_id)
+    before = {"document_status": document.status, "load_exists": False}
+    document.status = "ACCEPTED"
     db.flush()
     db.add(AuditEvent(actor=load.accepted_by, action="LOAD_ACCEPTED", entity_type="load",
-                      entity_id=load.id, after_json=json_values(values)))
+                      entity_id=load.id, before_json=before,
+                      after_json=json_values(values) | {"document_status": document.status, "load_exists": True}))
     return load

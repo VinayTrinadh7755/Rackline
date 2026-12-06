@@ -121,7 +121,7 @@ def synthesize(folder, notes):
         return  # Text scripts remain usable when no local speech engine is available.
 
 
-def build(root, seed=42):
+def build(root, seed=42, *, write_manifest=True):
     fixtures = root / "fixtures"
     generated = root / "generated"
     for subfolder in ("bols", "invoices", "voice"):
@@ -175,5 +175,6 @@ def build(root, seed=42):
                  "warning": docs[8]["fields"]["bol_number"], "low_confidence": docs[7]["fields"]["bol_number"],
                  "misread_net": docs[12]["fields"]["bol_number"],
              }, "voicemails": voice_notes(generated / "voice", docs)}
-    (fixtures / "ground_truth.json").write_bytes((json.dumps(truth, indent=2) + "\n").encode())
+    if write_manifest:
+        (fixtures / "ground_truth.json").write_bytes((json.dumps(truth, indent=2) + "\n").encode())
     return truth

@@ -76,7 +76,16 @@ def demo_settings(settings):
 
 def run_demo(settings, sessions):
     settings = demo_settings(settings)
-    truth = build(settings.data_dir, seed=42)
+    try:
+        expected = read_truth(settings.data_dir)
+    except FileNotFoundError:
+        expected = None
+    else:
+        if not isinstance(expected, dict):
+            raise ValueError("Expected ground truth must be a JSON object")
+    truth = build(settings.data_dir, seed=42, write_manifest=expected is None)
+    if expected is None:
+        expected = truth
     invoice_paths = [settings.data_dir / "generated" / "invoices" / f"{name}.csv" for name in truth["invoices"]]
     with sessions.begin() as db:
         lock_writes(db)
@@ -87,8 +96,8 @@ def run_demo(settings, sessions):
             lock_writes(db)
             reconcile_invoice(db, bill)
     with sessions() as db:
-        result = measure(db, truth)
-    return truth, extracted, result
+        result = measure(db, expected)
+    return expected, extracted, result
 
 
 # The ordering also documents which rows belong to the disposable demo ledger.
