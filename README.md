@@ -1,6 +1,6 @@
 Rackline reconciles carrier invoices against scanned fuel bills of lading and routes discrepancies to an operations reviewer.
 
-**TODO:** Add a 15-second GIF of the stamped BOL correction and re-run.
+![15-second Rackline walkthrough of a stamped BOL correction](docs/assets/rackline-demo.gif)
 
 **Live demo:** TODO (public deployment pending). All data is synthetic.
 
