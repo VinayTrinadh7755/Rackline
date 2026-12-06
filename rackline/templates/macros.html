@@ -1,0 +1,2 @@
+{% macro status(value) %}<span class="pill {{ value | lower }}"><span aria-hidden="true"></span>{{ labels.get(value, value) }}</span>{% endmacro %}
+{% macro empty(message) %}<p class="empty">{{ message }}</p>{% endmacro %}

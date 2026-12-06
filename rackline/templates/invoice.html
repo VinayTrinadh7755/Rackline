@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "macros.html" import status, empty %}
+{% block title %}{{ data.invoice.invoice_number }} · Rackline{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="/">Overview</a><span aria-hidden="true">/</span><span>{{ data.invoice.invoice_number }}</span></div>
+<div class="page-head">
+  <div><h1>{{ data.invoice.invoice_number }}</h1><p>{{ data.carrier.name }} · {{ data.invoice.period_start }} to {{ data.invoice.period_end }}</p></div>{{ status(data.status) }}
+</div>
+<div class="stat-grid small-grid" aria-label="Invoice totals">
+  <div class="stat"><span>Billed total</span><strong>{{ data.invoice.total_amount | money }}</strong></div>
+  <div class="stat positive"><span>Reconciled payable</span><strong>{{ data.payable | money }}</strong></div>
+  <div class="stat"><span>Held or rejected</span><strong>{{ (data.invoice.total_amount - data.payable) | money }}</strong></div>
+</div>
+<section class="panel">
+  <div class="panel-head"><h2>Invoice lines</h2><span>{{ data.lines | length }} lines</span></div>
+  {% if data.lines %}
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Bill of lading</th><th scope="col" class="right">Claimed gallons</th><th scope="col" class="right">Rate / gal</th><th scope="col" class="right">Amount</th><th scope="col">Disposition</th><th scope="col">Verdicts</th></tr></thead>
+    <tbody>{% for line in data.lines %}
+      <tr>
+        <th scope="row" class="mono">{% if line.id in exceptions %}<a class="link" href="/exceptions/{{ exceptions[line.id] }}">{{ line.bol_number }}</a>{% else %}{{ line.bol_number }}{% endif %}</th>
+        <td class="mono right">{{ line.claimed_gallons | number }}</td><td class="mono right">${{ '%.4f' | format(line.claimed_rate) }}</td>
+        <td class="mono right">{{ line.claimed_amount | money }}</td><td>{{ status(line.disposition) }}</td>
+        <td class="inline-tags">{% for rule in checks[line.id] %}<span class="tag {{ rule.status | lower }}" title="{{ rule.rule_code }} {{ labels.get(rule.status) }}: {{ rule.message }}">{{ rule.rule_code }}</span>{% endfor %}</td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}{{ empty("This invoice has no lines.") }}{% endif %}
+</section>
+{% endblock %}

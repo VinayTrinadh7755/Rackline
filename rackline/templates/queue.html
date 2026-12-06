@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Exceptions · Rackline{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Exception queue</h1><p>Review invoice lines held by a rule or uncertain scan evidence.</p></div></div>
+<section class="panel">
+  <form class="filters" action="/exceptions" method="get" hx-get="/exceptions" hx-target="#queue-results" hx-swap="innerHTML" hx-push-url="true">
+    <label>Severity<select name="severity">
+      <option value="">All severities</option>
+      {% for name in ['CRITICAL','REVIEW','WARNING'] %}<option value="{{ name }}" {% if name == severity %}selected{% endif %}>{{ name | capitalize }}</option>{% endfor %}
+    </select></label>
+    <label>Rule<select name="rule">
+      <option value="">All rules</option>
+      {% for code, item in registry.items() %}<option value="{{ code }}" {% if code == selected_rule %}selected{% endif %}>{{ code }} · {{ item.description }}</option>{% endfor %}
+    </select></label>
+    <button class="button neutral" type="submit">Apply filters</button>
+    <a class="link clear-filter" href="/exceptions">Clear</a>
+  </form>
+  <div id="queue-results" aria-live="polite">{% include "queue_rows.html" %}</div>
+</section>
+{% endblock %}

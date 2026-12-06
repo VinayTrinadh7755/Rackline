@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "macros.html" import empty %}
+{% block title %}BOL {{ line.bol_number }} · Rackline{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="/exceptions">Exceptions</a><span aria-hidden="true">/</span><span>BOL {{ line.bol_number }}</span></div>
+<div class="page-head review-head">
+  <div><h1>BOL {{ line.bol_number }}</h1><p>{{ carrier.name }} <span class="separator">·</span> <a class="link mono" href="/invoices/{{ invoice.id }}">{{ invoice.invoice_number }}</a></p></div>
+  <div class="claim"><span>Billed amount</span><strong>{{ line.claimed_amount | money }}</strong></div>
+</div>
+<div class="review-grid">
+  <section class="panel scan-panel" aria-labelledby="scan-title">
+    <div class="panel-head">
+      <div><h2 id="scan-title">Scanned bill of lading</h2>
+        {% if diagnostics %}<p>{{ '%+.2f' | format(diagnostics.skew_corrected) }}° deskew · {{ diagnostics.regions | length }} ink regions</p>{% endif %}
+      </div>
+      {% if diagnostics and document %}<button type="button" class="button neutral compact" data-overlay aria-controls="bol-image" aria-pressed="false">Debug overlay</button>{% endif %}
+    </div>
+    {% if document %}
+      <div class="scan-stage">
+        <a href="/documents/{{ document.id }}/scan" target="_blank" rel="noopener" aria-label="Open full-size BOL scan">
+          <img id="bol-image" alt="Scanned bill of lading {{ line.bol_number }}" src="/documents/{{ document.id }}/scan" data-scan="/documents/{{ document.id }}/scan" data-debug="/documents/{{ document.id }}/overlay">
+        </a>
+      </div>
+      <div class="scan-caption mono">{{ document.filename }}<a href="/documents/{{ document.id }}/scan" target="_blank" rel="noopener">Full size ↗</a></div>
+    {% else %}{{ empty("No accepted BOL scan matches this invoice line.") }}{% endif %}
+  </section>
+  {% include "review_panels.html" %}
+</div>
+{% endblock %}

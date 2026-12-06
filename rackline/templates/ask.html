@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Ask the ledger · Rackline{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Ask the ledger</h1><p>Query recorded loads, exceptions, rules, and fuel volumes.</p></div></div>
+<div class="ask-grid">
+  <section class="panel">
+    <div class="panel-head"><h2>Ledger conversation</h2><span>Read only</span></div>
+    <div id="conversation" class="conversation" aria-live="polite">
+      {% if result %}{% include "ask_message.html" %}{% else %}<p class="empty" id="ask-empty">Enter a question or choose a sample query.</p>{% endif %}
+    </div>
+    <form class="ask-form" action="/ask/message" method="post" hx-post="/ask/message" hx-target="#conversation" hx-swap="beforeend" hx-indicator="#ask-indicator">
+      <label class="sr-only" for="question">Ledger question</label>
+      <input id="question" name="question" maxlength="1200" required placeholder="Ask about a carrier, invoice, or load…">
+      <button class="button accent" type="submit">Ask</button>
+      <span id="ask-indicator" class="htmx-indicator">Querying ledger…</span>
+    </form>
+  </section>
+  <aside class="panel" aria-labelledby="sample-title">
+    <div class="panel-head"><h2 id="sample-title">Sample queries</h2></div>
+    <div class="suggestions">{% for suggestion in suggestions %}
+      <form action="/ask/message" method="post" hx-post="/ask/message" hx-target="#conversation" hx-swap="beforeend" hx-indicator="#ask-indicator">
+        <input type="hidden" name="question" value="{{ suggestion }}">
+        <button type="submit"><span>{{ suggestion }}</span><span aria-hidden="true">↗</span></button>
+      </form>
+    {% endfor %}</div>
+  </aside>
+</div>
+{% endblock %}

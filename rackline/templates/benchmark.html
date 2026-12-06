@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Extraction benchmark · Rackline{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Extraction benchmark</h1><p>Field-level comparison against the generated bills of lading.</p></div></div>
+<section class="panel benchmark">
+  {% if content %}{{ content | safe }}{% else %}<p class="empty">No benchmark report is available.</p>{% endif %}
+</section>
+{% endblock %}

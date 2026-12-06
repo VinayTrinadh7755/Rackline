@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "macros.html" import empty %}
+{% block title %}Carrier scorecards · Rackline{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Carrier scorecards</h1><p>Billing exceptions, volume variance, and fuel carbon intensity by carrier.</p></div></div>
+<section class="panel">
+  <div class="panel-head"><h2>Carrier performance</h2><span>{{ rows | length }} carriers</span></div>
+  {% if rows %}
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Carrier</th><th scope="col" class="right">Invoice lines</th><th scope="col" class="right">Exception rate</th><th scope="col" class="right">Mean volume variance</th><th scope="col" class="right">Dollars disputed</th><th scope="col" class="right">CI-weighted gallons</th></tr></thead>
+    <tbody>{% for row in rows %}
+      <tr>
+        <th scope="row">{{ row.carrier }}<span class="subline mono">{{ row.scac }}</span></th>
+        <td class="mono right">{{ row.lines }}</td><td class="mono right">{{ row.exception_rate | pct }}</td>
+        <td class="mono right">{{ row.mean_volume_variance | pct(2) }}</td>
+        <td class="mono right risk">{{ row.dollars_disputed | money }}</td><td class="mono right">{{ row.ci_weighted_gallons | number }}</td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+  <p class="method">Volume variance uses the absolute difference relative to accepted net gallons. CI-weighted gallons sum accepted gallons × product carbon intensity.</p>
+  {% else %}{{ empty("No carrier scorecards are available.") }}{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% from "macros.html" import status, empty %}
+<div class="queue-count">{{ rows | length }} open {{ 'exception' if rows | length == 1 else 'exceptions' }}</div>
+{% if rows %}
+<div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Bill of lading</th><th scope="col">Carrier</th><th scope="col">Failing rules</th><th scope="col">Disposition</th><th scope="col" class="right">Dollar delta</th><th scope="col"><span class="sr-only">Open review</span></th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <th scope="row"><a class="mono link" href="/exceptions/{{ row.item.id }}">{{ row.line.bol_number }}</a><span class="subline mono">{{ row.invoice.invoice_number }}</span></th>
+        <td>{{ row.carrier.name }}</td>
+        <td><div class="inline-tags">{% for rule in row.rules %}<span class="tag {{ rule.severity | lower }}" title="{{ rule.message }}">{{ rule.rule_code }}</span>{% endfor %}</div></td>
+        <td>{{ status(row.line.disposition) }}</td>
+        <td class="mono right risk">{{ row.risk | money }}</td>
+        <td><a class="row-link" href="/exceptions/{{ row.item.id }}" aria-label="Review BOL {{ row.line.bol_number }}">Review <span aria-hidden="true">↗</span></a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}{{ empty("No open exceptions match these filters.") }}{% endif %}

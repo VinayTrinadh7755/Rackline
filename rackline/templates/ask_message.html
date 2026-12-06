@@ -1,0 +1,15 @@
+<article class="exchange">
+  <div class="question"><span>You</span><p>{{ question }}</p></div>
+  <div class="answer"><span>Rackline</span><p>{{ result.answer }}</p></div>
+  {% if result.tool_trace %}
+  <details class="trace" open>
+    <summary>Tool trace · {{ result.tool_trace | length }} {{ 'call' if result.tool_trace | length == 1 else 'calls' }}</summary>
+    {% for call in result.tool_trace %}
+      <details class="call">
+        <summary><span class="mono">{{ call.tool }}</span><span>{{ call.result.notice or 'Details' }}</span></summary>
+        <pre>{{ {'arguments': call.arguments, 'result': call.result} | tojson(indent=2) }}</pre>
+      </details>
+    {% endfor %}
+  </details>
+  {% else %}<div class="trace-empty">No tools called</div>{% endif %}
+</article>

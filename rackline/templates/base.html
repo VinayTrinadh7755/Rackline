@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131b23">
+  <title>{% block title %}Rackline{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js" defer></script>
+  <link rel="stylesheet" href="/static/rackline.css">
+  <script src="/static/rackline.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame navframe">
+      <a class="identity" href="/" aria-label="Rackline overview"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Rackline</span></a>
+      <nav aria-label="Main navigation">
+        {% for key, path, label in [('overview','/','Overview'),('exceptions','/exceptions','Exceptions'),('carriers','/carriers','Carriers'),('ask','/ask','Ask ledger'),('benchmark','/benchmark','Benchmark')] %}
+          <a href="{{ path }}" {% if key == active %}aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main class="frame page">{% block content %}{% endblock %}</main>
+  <footer class="frame footer"><span>Rackline</span><span>Fuel logistics · Synthetic demo data</span></footer>
+</body>
+</html>

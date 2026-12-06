@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "macros.html" import status, empty %}
+{% block title %}Overview · Rackline{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Reconciliation overview</h1>
+    {% if period %}<p class="period">Billing period <span>{{ period[0].strftime('%b %d') }}–{{ period[1].strftime('%b %d, %Y') }}</span></p>{% endif %}
+  </div>
+  <a class="button neutral" href="/reports/reconciliation.xlsx" download>Download Excel <span aria-hidden="true">↓</span></a>
+</section>
+<section class="stat-grid" aria-label="Reconciliation metrics">
+  <a class="stat attention" href="/exceptions">
+    <span>Open exceptions</span><strong>{{ data.open_count }}</strong><small>View exception queue <span aria-hidden="true">↗</span></small>
+  </a>
+  <div class="stat"><span>Dollars at risk</span><strong>{{ data.risk | money }}</strong><small>Open findings, counted once per line</small></div>
+  <div class="stat positive"><span>Auto-approval rate</span><strong>{{ data.rate | pct }}</strong><small>First evaluation across {{ data.lines }} lines</small></div>
+  <div class="stat"><span>Renewable gallons</span><strong>{{ data.renewable | number }}</strong><small>Accepted net gallons, includes B20 blend</small></div>
+</section>
+<div class="overview-grid">
+  <section class="panel" aria-labelledby="invoice-list">
+    <div class="panel-head"><h2 id="invoice-list">Carrier invoices</h2><span>{{ data.invoices | length }} invoices</span></div>
+    {% if data.invoices %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Invoice</th><th scope="col">Carrier</th><th scope="col" class="right">Lines</th><th scope="col" class="right">Billed</th><th scope="col">Disposition</th></tr></thead>
+        <tbody>
+          {% for row in data.invoices %}
+          <tr>
+            <th scope="row"><a class="mono link" href="/invoices/{{ row.invoice.id }}">{{ row.invoice.invoice_number }}</a></th>
+            <td>{{ row.carrier.name }}</td><td class="mono right">{{ row.lines | length }}</td>
+            <td class="mono right">{{ row.invoice.total_amount | money }}</td><td>{{ status(row.status) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}{{ empty("No invoices have been reconciled. Run the demo seed to populate the ledger.") }}{% endif %}
+  </section>
+  <section class="panel" aria-labelledby="outcomes">
+    <div class="panel-head"><h2 id="outcomes">Line outcomes</h2><span>{{ data.lines }} lines</span></div>
+    <ul class="breakdown">
+      {% for state in statuses if state != 'REJECTED' or data.dispositions.get(state) %}
+        {% set count = data.dispositions.get(state, 0) %}
+        <li><div>{{ status(state) }}<strong class="mono">{{ count }}</strong></div>
+          <div class="distribution {{ state | lower }}"><i style="--amount: {{ (count / data.lines * 100) if data.lines else 0 }}%"></i></div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

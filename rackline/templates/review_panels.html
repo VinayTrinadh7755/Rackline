@@ -1,0 +1,69 @@
+{% from "macros.html" import status, empty %}
+<div id="review-panels">
+  <form action="/exceptions/{{ item.id }}" method="post" hx-post="/exceptions/{{ item.id }}" hx-target="#review-panels" hx-swap="outerHTML">
+    <input type="hidden" name="revision" value="{{ revision }}">
+    <section class="panel" aria-labelledby="evidence-title">
+      <div class="panel-head"><h2 id="evidence-title">Extracted fields</h2>{% if model %}<span>{{ model }}</span>{% endif %}</div>
+      {% if evidence %}
+      <div class="evidence">
+        <div class="evidence-heading"><span>Field</span><span>Value</span><span>Confidence</span></div>
+        {% for name in ['net_gallons','gross_gallons','temperature_f','product_description','bol_number','load_date','terminal_name','carrier_name','scac','driver_name','truck_number','api_gravity'] if name in evidence %}
+          {% set field = evidence[name] %}
+          <div class="evidence-row">
+            <label for="field-{{ name }}">{{ name | replace("_", " ") | capitalize }}
+              {% if field.was_corrected %}<span class="correction-marker" title="Handwritten correction detected on the scan">Handwritten</span>{% endif %}
+            </label>
+            <div><input class="mono" id="field-{{ name }}" name="field_{{ name }}" value="{{ field.value if field.value is not none else '' }}" {% if item.state != 'OPEN' %}readonly{% endif %}>
+              {% if field.confirmed and field.original_value != field.value %}<small class="original-value">Extracted {{ field.original_value or '—' }}</small>{% endif %}
+            </div>
+            <div class="confidence {% if field.confidence < 0.85 %}low{% endif %}">
+              <progress value="{{ field.confidence }}" max="1" aria-label="{{ name | replace('_', ' ') }} confidence"></progress><span class="mono">{{ field.confidence | pct(0) }}</span>
+              {% if field.confirmed %}<small>Confirmed</small>
+              {% elif item.state == 'OPEN' and field.confidence < 0.85 %}<label class="confirm"><input type="checkbox" name="confirmed" value="{{ name }}"> Confirm value</label>{% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      {% else %}{{ empty("Extracted fields are unavailable for an unmatched shipment.") }}{% endif %}
+    </section>
+    <section class="panel verdict-panel" aria-labelledby="verdict-title">
+      <div class="panel-head"><h2 id="verdict-title">Why this was flagged</h2>{{ status(line.disposition) }}</div>
+      {% if verdicts %}
+      <div class="table-wrap">
+        <table class="verdicts">
+          <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Expected</th><th scope="col">Actual</th><th scope="col" class="right">Dollar delta</th></tr></thead>
+          <tbody>
+          {% for entry in verdicts %}{% set rule = entry.rule %}
+            <tr class="{{ 'finding' if rule.status == 'FAIL' else '' }}">
+              <th scope="row"><div class="inline-tags"><span class="tag {{ 'ai' if rule.rule_code == 'R008' else 'rule' }}">{{ 'AI' if rule.rule_code == 'R008' else 'RULE' }}</span><span class="mono">{{ rule.rule_code }}</span></div><span class="subline">{{ entry.name }}</span></th>
+              <td title="{{ rule.message }}">{{ status(rule.status) }}</td>
+              <td class="mono">{{ rule.expected or '—' }}</td><td class="mono">{{ rule.actual or '—' }}</td>
+              <td class="mono right">{{ entry.dollars | money if entry.dollars else '—' }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}{{ empty("No rule verdicts have been recorded for this line.") }}{% endif %}
+    </section>
+    <section class="panel" aria-labelledby="action-title">
+      <div class="panel-head"><h2 id="action-title">Review actions</h2>{{ status(item.state) }}</div>
+      <div class="actions">
+        {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+        {% if item.state == 'OPEN' %}
+          <label for="review-note">Reviewer note <span>(optional)</span></label>
+          <textarea id="review-note" name="note" rows="2" maxlength="1000">{{ item.note or '' }}</textarea>
+          <div class="action-row">
+            {% if evidence %}<button class="button accent" type="submit" name="action" value="correct">Correct and re-run</button>{% endif %}
+            <button class="button neutral" type="submit" name="action" value="approve">Approve</button>
+            <button class="button danger" type="submit" name="action" value="reject">Reject</button>
+            <span class="htmx-indicator">Saving…</span>
+          </div>
+        {% else %}
+          <p class="resolution">Review closed{% if item.resolved_at %} · {{ item.resolved_at.strftime('%b %d, %Y %H:%M UTC') }}{% endif %}.</p>
+          {% if item.note %}<p>{{ item.note }}</p>{% endif %}
+        {% endif %}
+      </div>
+    </section>
+  </form>
+</div>
