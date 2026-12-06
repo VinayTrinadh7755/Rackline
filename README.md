@@ -2,7 +2,7 @@ Rackline reconciles carrier invoices against scanned fuel bills of lading and ro
 
 ![15-second Rackline walkthrough of a stamped BOL correction](docs/assets/rackline-demo.gif)
 
-**Live demo:** TODO (public deployment pending). All data is synthetic.
+**Live demo:** [Open Rackline](https://rackline-lite.onrender.com/). All data is synthetic.
 
 ## The problem
 
