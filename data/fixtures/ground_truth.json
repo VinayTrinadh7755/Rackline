@@ -1,0 +1,783 @@
+{
+  "seed": 42,
+  "bols": [
+    {
+      "filename": "8847321.png",
+      "sha256": "555fe00fb220c995e8d62028418d71dfaa33d48068ee6dc56a341ac5b3927afa",
+      "fields": {
+        "bol_number": "8847321",
+        "load_date": "2026-11-16T06:00:00",
+        "terminal_name": "Pasadena Bay Fuel Terminal",
+        "carrier_name": "Braxton Fuel Logistics",
+        "scac": "BRFL",
+        "driver_name": "Mike Torres",
+        "truck_number": "4412",
+        "product_description": "Regular gasoline",
+        "gross_gallons": "8385.25",
+        "net_gallons": "8355.90",
+        "temperature_f": "65",
+        "api_gravity": "61.2"
+      },
+      "was_corrected": [
+        "net_gallons"
+      ],
+      "skew": 1.378,
+      "template": 0,
+      "stamp_over_net": true
+    },
+    {
+      "filename": "8847322.png",
+      "sha256": "b2368296207caa05c4f9695086aa9550fe942ef9ea0a9360d9b9b7e35892dc86",
+      "fields": {
+        "bol_number": "8847322",
+        "load_date": "2026-11-17T08:07:00",
+        "terminal_name": "Capital River Loading Rack",
+        "carrier_name": "Braxton Fuel Logistics",
+        "scac": "BRFL",
+        "driver_name": "Elena Doyle",
+        "truck_number": "4415",
+        "product_description": "Regular gasoline",
+        "gross_gallons": "8465.66",
+        "net_gallons": "8370.84",
+        "temperature_f": "76",
+        "api_gravity": "61.2"
+      },
+      "was_corrected": [],
+      "skew": -1.895,
+      "template": 1,
+      "stamp_over_net": true
+    },
+    {
+      "filename": "8847323.png",
+      "sha256": "d1c128b3ccad397dec07b9d748562dc82f3b128eaa6b1437ff8f54c6c5b1f8a1",
+      "fields": {
+        "bol_number": "8847323",
+        "load_date": "2026-11-18T10:14:00",
+        "terminal_name": "Calumet Transfer Terminal",
+        "carrier_name": "Braxton Fuel Logistics",
+        "scac": "BRFL",
+        "driver_name": "Caleb James",
+        "truck_number": "4418",
+        "product_description": "Regular gasoline",
+        "gross_gallons": "7739.46",
+        "net_gallons": "7690.70",
+        "temperature_f": "69",
+        "api_gravity": "61.2"
+      },
+      "was_corrected": [],
+      "skew": 2.451,
+      "template": 2,
+      "stamp_over_net": true
+    },
+    {
+      "filename": "8847324.png",
+      "sha256": "87445730d265406020f73cfe9a35b44031c2245b4f42355a8630b1b5db49ce3d",
+      "fields": {
+        "bol_number": "8847324",
+        "load_date": "2026-11-16T12:21:00",
+        "terminal_name": "Kaw Valley Petroleum Rack",
+        "carrier_name": "Braxton Fuel Logistics",
+        "scac": "BRFL",
+        "driver_name": "Rosa King",
+        "truck_number": "4421",
+        "product_description": "Regular gasoline",
+        "gross_gallons": "8373.08",
+        "net_gallons": "8220.69",
+        "temperature_f": "86",
+        "api_gravity": "61.2"
+      },
+      "was_corrected": [],
+      "skew": -2.072,
+      "template": 0,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847325.png",
+      "sha256": "28fa3c4a484b9c78aed6000faaf643c41dc1ba7bb86f24d56d6e6d827060dc0e",
+      "fields": {
+        "bol_number": "8847325",
+        "load_date": "2026-11-17T14:28:00",
+        "terminal_name": "Pasadena Bay Fuel Terminal",
+        "carrier_name": "Braxton Fuel Logistics",
+        "scac": "BRFL",
+        "driver_name": "Drew Garcia",
+        "truck_number": "4424",
+        "product_description": "Regular gasoline",
+        "gross_gallons": "7771.70",
+        "net_gallons": "7668.34",
+        "temperature_f": "79",
+        "api_gravity": "61.2"
+      },
+      "was_corrected": [],
+      "skew": 1.401,
+      "template": 1,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847326.png",
+      "sha256": "06337ab0370e29c3fa846970424ff82856f1f6f2f36b990735b64c57d6704195",
+      "fields": {
+        "bol_number": "8847326",
+        "load_date": "2026-11-18T06:35:00",
+        "terminal_name": "Capital River Loading Rack",
+        "carrier_name": "Delta Haulage",
+        "scac": "DLHM",
+        "driver_name": "Mike Torres",
+        "truck_number": "4427",
+        "product_description": "Ultra-low sulfur diesel",
+        "gross_gallons": "8002.25",
+        "net_gallons": "7933.83",
+        "temperature_f": "79",
+        "api_gravity": "33.8"
+      },
+      "was_corrected": [],
+      "skew": -2.354,
+      "template": 2,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847327.png",
+      "sha256": "aa6a7022916122f3f7b00739f12afe50bb8f91b98ccd29e414e296cbb10066aa",
+      "fields": {
+        "bol_number": "8847327",
+        "load_date": "2026-11-16T08:42:00",
+        "terminal_name": "Calumet Transfer Terminal",
+        "carrier_name": "Delta Haulage",
+        "scac": "DLHM",
+        "driver_name": "Elena Doyle",
+        "truck_number": "4430",
+        "product_description": "Renewable diesel",
+        "gross_gallons": "8261.67",
+        "net_gallons": "8157.57",
+        "temperature_f": "88",
+        "api_gravity": "33.8"
+      },
+      "was_corrected": [
+        "net_gallons"
+      ],
+      "skew": 2.146,
+      "template": 0,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847328.png",
+      "sha256": "77f701cbb61fa47925acd7ea929ed32da63b159c77d7a2dc5eefdd315961ddbf",
+      "fields": {
+        "bol_number": "8847328",
+        "load_date": "2026-11-17T10:49:00",
+        "terminal_name": "Kaw Valley Petroleum Rack",
+        "carrier_name": "Delta Haulage",
+        "scac": "DLHM",
+        "driver_name": "Caleb James",
+        "truck_number": "4433",
+        "product_description": "Ultra-low sulfur diesel",
+        "gross_gallons": "8071.24",
+        "net_gallons": "7998.60",
+        "temperature_f": "80",
+        "api_gravity": "33.8"
+      },
+      "was_corrected": [
+        "net_gallons"
+      ],
+      "skew": -0.954,
+      "template": 1,
+      "stamp_over_net": true
+    },
+    {
+      "filename": "8847329.png",
+      "sha256": "0b19871d2e52771be4f2a662aaaf67c1b09f45aaf31fe318e18a559640456e8d",
+      "fields": {
+        "bol_number": "8847329",
+        "load_date": "2026-11-17T12:56:00",
+        "terminal_name": "Pasadena Bay Fuel Terminal",
+        "carrier_name": "Delta Haulage",
+        "scac": "DLHM",
+        "driver_name": "Rosa King",
+        "truck_number": "4436",
+        "product_description": "Renewable diesel",
+        "gross_gallons": "8176.85",
+        "net_gallons": "8235.72",
+        "temperature_f": "44",
+        "api_gravity": "33.8"
+      },
+      "was_corrected": [],
+      "skew": 0.628,
+      "template": 2,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847330.png",
+      "sha256": "55c66eef1092f6a7400756813f0cfa331651466384ea3046e602b709e33b1a8c",
+      "fields": {
+        "bol_number": "8847330",
+        "load_date": "2026-11-16T14:03:00",
+        "terminal_name": "Capital River Loading Rack",
+        "carrier_name": "Delta Haulage",
+        "scac": "DLHM",
+        "driver_name": "Drew Garcia",
+        "truck_number": "4439",
+        "product_description": "Ultra-low sulfur diesel",
+        "gross_gallons": "8436.24",
+        "net_gallons": "8322.35",
+        "temperature_f": "90",
+        "api_gravity": "33.8"
+      },
+      "was_corrected": [],
+      "skew": -1.763,
+      "template": 0,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847331.png",
+      "sha256": "bc00eebc2f10ac4e1ef9d8a1a79f8d96bbfddcbeeeed29c5d50c3586aa157619",
+      "fields": {
+        "bol_number": "8847331",
+        "load_date": "2026-11-17T06:10:00",
+        "terminal_name": "Calumet Transfer Terminal",
+        "carrier_name": "Braxton Fuel Logistics",
+        "scac": "BRFL",
+        "driver_name": "Mike Torres",
+        "truck_number": "4442",
+        "product_description": "Premium gasoline",
+        "gross_gallons": "8370.18",
+        "net_gallons": "8323.31",
+        "temperature_f": "68",
+        "api_gravity": "61.2"
+      },
+      "was_corrected": [],
+      "skew": 1.209,
+      "template": 1,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847332.png",
+      "sha256": "68e3d452cd472d59f083966ad1a46e702f6732b785713c21112c9783fe514e4b",
+      "fields": {
+        "bol_number": "8847332",
+        "load_date": "2026-11-18T08:17:00",
+        "terminal_name": "Kaw Valley Petroleum Rack",
+        "carrier_name": "Braxton Fuel Logistics",
+        "scac": "BRFL",
+        "driver_name": "Elena Doyle",
+        "truck_number": "4445",
+        "product_description": "Regular gasoline",
+        "gross_gallons": "8572.16",
+        "net_gallons": "8542.16",
+        "temperature_f": "65",
+        "api_gravity": "61.2"
+      },
+      "was_corrected": [],
+      "skew": -2.286,
+      "template": 2,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847333.png",
+      "sha256": "87693b4dc94db04e6c37a18bb07f8c2aa923a30c98f1626e33b0ba42e5105823",
+      "fields": {
+        "bol_number": "8847333",
+        "load_date": "2026-11-16T10:24:00",
+        "terminal_name": "Pasadena Bay Fuel Terminal",
+        "carrier_name": "Braxton Fuel Logistics",
+        "scac": "BRFL",
+        "driver_name": "Caleb James",
+        "truck_number": "4448",
+        "product_description": "Regular gasoline",
+        "gross_gallons": "8389.46",
+        "net_gallons": "8248.52",
+        "temperature_f": "84",
+        "api_gravity": "61.2"
+      },
+      "was_corrected": [
+        "net_gallons"
+      ],
+      "skew": 0.889,
+      "template": 0,
+      "stamp_over_net": true
+    },
+    {
+      "filename": "8847334.png",
+      "sha256": "b6d9bc9c39863aa2aabf8a7293b03b0bfbcecf499b2c9933e5da5c9ed15eaba4",
+      "fields": {
+        "bol_number": "8847334",
+        "load_date": "2026-11-17T12:31:00",
+        "terminal_name": "Capital River Loading Rack",
+        "carrier_name": "Braxton Fuel Logistics",
+        "scac": "BRFL",
+        "driver_name": "Rosa King",
+        "truck_number": "4451",
+        "product_description": "Premium gasoline",
+        "gross_gallons": "8093.38",
+        "net_gallons": "8014.06",
+        "temperature_f": "74",
+        "api_gravity": "61.2"
+      },
+      "was_corrected": [],
+      "skew": -0.588,
+      "template": 1,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847335.png",
+      "sha256": "28d976e447808d1a0cca0f664f200f0f4ce249a8fa4a619fdd5a36cde6f4e0a3",
+      "fields": {
+        "bol_number": "8847335",
+        "load_date": "2026-11-18T14:38:00",
+        "terminal_name": "Calumet Transfer Terminal",
+        "carrier_name": "Braxton Fuel Logistics",
+        "scac": "BRFL",
+        "driver_name": "Drew Garcia",
+        "truck_number": "4454",
+        "product_description": "Regular gasoline",
+        "gross_gallons": "7796.57",
+        "net_gallons": "7687.42",
+        "temperature_f": "80",
+        "api_gravity": "61.2"
+      },
+      "was_corrected": [],
+      "skew": 1.866,
+      "template": 2,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847336.png",
+      "sha256": "4f0471e90eb9fc2eac1d1e2a33736b85c4b8a9316c9cea92fbcab5f60630ab1d",
+      "fields": {
+        "bol_number": "8847336",
+        "load_date": "2026-11-25T06:45:00",
+        "terminal_name": "Kaw Valley Petroleum Rack",
+        "carrier_name": "Calumet Petroleum Transport",
+        "scac": "CLPT",
+        "driver_name": "Mike Torres",
+        "truck_number": "4457",
+        "product_description": "Ultra-low sulfur diesel",
+        "gross_gallons": "8357.52",
+        "net_gallons": "8237.17",
+        "temperature_f": "92",
+        "api_gravity": "33.8"
+      },
+      "was_corrected": [],
+      "skew": -2.435,
+      "template": 0,
+      "stamp_over_net": true
+    },
+    {
+      "filename": "8847337.png",
+      "sha256": "86669e5026742773bf74b395fb1b3e40b3e1513b762a04a5de2753a790cf4041",
+      "fields": {
+        "bol_number": "8847337",
+        "load_date": "2026-11-17T08:52:00",
+        "terminal_name": "Pasadena Bay Fuel Terminal",
+        "carrier_name": "Calumet Petroleum Transport",
+        "scac": "CLPT",
+        "driver_name": "Elena Doyle",
+        "truck_number": "4460",
+        "product_description": "B20 biodiesel",
+        "gross_gallons": "7959.53",
+        "net_gallons": "7959.53",
+        "temperature_f": "60",
+        "api_gravity": "33.8"
+      },
+      "was_corrected": [
+        "net_gallons"
+      ],
+      "skew": 1.241,
+      "template": 1,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847338.png",
+      "sha256": "f7ac5895db188ad6f37f9f3d34a10690cbbcf496bbeb80542a4f8c4d4ce29c01",
+      "fields": {
+        "bol_number": "8847338",
+        "load_date": "2026-11-20T10:59:00",
+        "terminal_name": "Capital River Loading Rack",
+        "carrier_name": "Calumet Petroleum Transport",
+        "scac": "CLPT",
+        "driver_name": "Caleb James",
+        "truck_number": "4463",
+        "product_description": "Ultra-low sulfur diesel",
+        "gross_gallons": "8096.07",
+        "net_gallons": "8077.85",
+        "temperature_f": "65",
+        "api_gravity": "33.8"
+      },
+      "was_corrected": [],
+      "skew": -0.879,
+      "template": 2,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847339.png",
+      "sha256": "e242b4ab95c36d9553bd03fe4895e3c4ec4026de20c351e3ceab3d3d925a92bc",
+      "fields": {
+        "bol_number": "8847339",
+        "load_date": "2026-11-16T12:06:00",
+        "terminal_name": "Calumet Transfer Terminal",
+        "carrier_name": "Calumet Petroleum Transport",
+        "scac": "CLPT",
+        "driver_name": "Rosa King",
+        "truck_number": "4466",
+        "product_description": "B20 biodiesel",
+        "gross_gallons": "7773.42",
+        "net_gallons": "7654.49",
+        "temperature_f": "94",
+        "api_gravity": "33.8"
+      },
+      "was_corrected": [],
+      "skew": 1.451,
+      "template": 0,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847340.png",
+      "sha256": "80e98f9820a91c08dfbc156bec77876733dea3411d529534e33ad56d77626b06",
+      "fields": {
+        "bol_number": "8847340",
+        "load_date": "2026-11-20T14:13:00",
+        "terminal_name": "Kaw Valley Petroleum Rack",
+        "carrier_name": "Calumet Petroleum Transport",
+        "scac": "CLPT",
+        "driver_name": "Drew Garcia",
+        "truck_number": "4469",
+        "product_description": "Ultra-low sulfur diesel",
+        "gross_gallons": "7865.56",
+        "net_gallons": "7819.55",
+        "temperature_f": "73",
+        "api_gravity": "33.8"
+      },
+      "was_corrected": [],
+      "skew": -1.84,
+      "template": 1,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847341.png",
+      "sha256": "03f7d3eb5d9490a3501b23fbf45e3f5471f8297db2c5a029f211cce0844a12d9",
+      "fields": {
+        "bol_number": "8847341",
+        "load_date": "2026-11-18T06:20:00",
+        "terminal_name": "Pasadena Bay Fuel Terminal",
+        "carrier_name": "Sunland Freight",
+        "scac": "SNFR",
+        "driver_name": "Mike Torres",
+        "truck_number": "4472",
+        "product_description": "Renewable diesel",
+        "gross_gallons": "8065.29",
+        "net_gallons": "7945.52",
+        "temperature_f": "93",
+        "api_gravity": "33.8"
+      },
+      "was_corrected": [],
+      "skew": 0,
+      "template": 2,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847342.png",
+      "sha256": "4be573b9b9af54cceb58e18c934f76b22f5c1aa471bcc157f253f12fdbca0668",
+      "fields": {
+        "bol_number": "8847342",
+        "load_date": "2026-11-16T08:27:00",
+        "terminal_name": "Capital River Loading Rack",
+        "carrier_name": "Sunland Freight",
+        "scac": "SNFR",
+        "driver_name": "Elena Doyle",
+        "truck_number": "4475",
+        "product_description": "Renewable diesel",
+        "gross_gallons": "8441.04",
+        "net_gallons": "8410.65",
+        "temperature_f": "68",
+        "api_gravity": "33.8"
+      },
+      "was_corrected": [],
+      "skew": 0,
+      "template": 0,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847343.png",
+      "sha256": "4d522eb9d2352d3caf69cf39ac5527ea5319852054ac36f53e7bd00cbcf58947",
+      "fields": {
+        "bol_number": "8847343",
+        "load_date": "2026-11-17T10:34:00",
+        "terminal_name": "Calumet Transfer Terminal",
+        "carrier_name": "Sunland Freight",
+        "scac": "SNFR",
+        "driver_name": "Caleb James",
+        "truck_number": "4478",
+        "product_description": "Renewable diesel",
+        "gross_gallons": "8315.25",
+        "net_gallons": "8229.19",
+        "temperature_f": "83",
+        "api_gravity": "33.8"
+      },
+      "was_corrected": [],
+      "skew": 0,
+      "template": 1,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847344.png",
+      "sha256": "db09bc6290ccbe9027dd84b4718e4f2833c6f2acda6aa91eb100412a92c0dcc4",
+      "fields": {
+        "bol_number": "8847344",
+        "load_date": "2026-11-18T12:41:00",
+        "terminal_name": "Kaw Valley Petroleum Rack",
+        "carrier_name": "Sunland Freight",
+        "scac": "SNFR",
+        "driver_name": "Rosa King",
+        "truck_number": "4481",
+        "product_description": "Renewable diesel",
+        "gross_gallons": "7946.74",
+        "net_gallons": "7925.28",
+        "temperature_f": "66",
+        "api_gravity": "33.8"
+      },
+      "was_corrected": [],
+      "skew": 0,
+      "template": 2,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847345.png",
+      "sha256": "0a9055865ffe7df4d84238a6e0f87c3a8ff772b1db5d8cee2cda198be651e1ca",
+      "fields": {
+        "bol_number": "8847345",
+        "load_date": "2026-11-16T14:48:00",
+        "terminal_name": "Pasadena Bay Fuel Terminal",
+        "carrier_name": "Sunland Freight",
+        "scac": "SNFR",
+        "driver_name": "Drew Garcia",
+        "truck_number": "4484",
+        "product_description": "Renewable diesel",
+        "gross_gallons": "8440.64",
+        "net_gallons": "8338.09",
+        "temperature_f": "87",
+        "api_gravity": "33.8"
+      },
+      "was_corrected": [],
+      "skew": 0,
+      "template": 0,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847346.png",
+      "sha256": "5942912054aec4f36c7fc5e21f9b3796c121c588005103865c0fafaa1681e8d3",
+      "fields": {
+        "bol_number": "8847346",
+        "load_date": "2026-11-06T06:55:00",
+        "terminal_name": "Capital River Loading Rack",
+        "carrier_name": "Prairie Tank Lines",
+        "scac": "PRTK",
+        "driver_name": "Mike Torres",
+        "truck_number": "4487",
+        "product_description": "Premium gasoline",
+        "gross_gallons": "8414.52",
+        "net_gallons": "8320.28",
+        "temperature_f": "76",
+        "api_gravity": "61.2"
+      },
+      "was_corrected": [],
+      "skew": 0,
+      "template": 1,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847347.png",
+      "sha256": "e7a1b2faf628374489c0478ad761536dad1673b3fa66d972dd07f5c47caa322e",
+      "fields": {
+        "bol_number": "8847347",
+        "load_date": "2026-11-07T08:02:00",
+        "terminal_name": "Calumet Transfer Terminal",
+        "carrier_name": "Prairie Tank Lines",
+        "scac": "PRTK",
+        "driver_name": "Elena Doyle",
+        "truck_number": "4490",
+        "product_description": "B20 biodiesel",
+        "gross_gallons": "8018.10",
+        "net_gallons": "7913.46",
+        "temperature_f": "89",
+        "api_gravity": "33.8"
+      },
+      "was_corrected": [],
+      "skew": 0,
+      "template": 2,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847348.png",
+      "sha256": "b9c884577158c4185999f389d6896c0c3e823fd4ed65d53f2125fc7e9f2fdb29",
+      "fields": {
+        "bol_number": "8847348",
+        "load_date": "2026-11-08T10:09:00",
+        "terminal_name": "Kaw Valley Petroleum Rack",
+        "carrier_name": "Prairie Tank Lines",
+        "scac": "PRTK",
+        "driver_name": "Caleb James",
+        "truck_number": "4493",
+        "product_description": "Premium gasoline",
+        "gross_gallons": "7923.91",
+        "net_gallons": "7751.96",
+        "temperature_f": "91",
+        "api_gravity": "61.2"
+      },
+      "was_corrected": [],
+      "skew": 0,
+      "template": 0,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847349.png",
+      "sha256": "20e7d018ad14ca5bff157e4398d3e692bb419f456b0ed07d760da86fbc5cc407",
+      "fields": {
+        "bol_number": "8847349",
+        "load_date": "2026-11-09T12:16:00",
+        "terminal_name": "Pasadena Bay Fuel Terminal",
+        "carrier_name": "Prairie Tank Lines",
+        "scac": "PRTK",
+        "driver_name": "Rosa King",
+        "truck_number": "4496",
+        "product_description": "B20 biodiesel",
+        "gross_gallons": "8298.37",
+        "net_gallons": "8261.03",
+        "temperature_f": "70",
+        "api_gravity": "33.8"
+      },
+      "was_corrected": [],
+      "skew": 0,
+      "template": 1,
+      "stamp_over_net": false
+    },
+    {
+      "filename": "8847350.png",
+      "sha256": "48d2d4b135ace4188c670d89549f5cca7a7a5f867ff14b343a685d8d2563a24c",
+      "fields": {
+        "bol_number": "8847350",
+        "load_date": "2026-11-10T14:23:00",
+        "terminal_name": "Capital River Loading Rack",
+        "carrier_name": "Prairie Tank Lines",
+        "scac": "PRTK",
+        "driver_name": "Drew Garcia",
+        "truck_number": "4499",
+        "product_description": "B20 biodiesel",
+        "gross_gallons": "7782.76",
+        "net_gallons": "7702.21",
+        "temperature_f": "83",
+        "api_gravity": "33.8"
+      },
+      "was_corrected": [],
+      "skew": 0,
+      "template": 2,
+      "stamp_over_net": false
+    }
+  ],
+  "invoices": {
+    "INV-2026-0001": 5,
+    "INV-2026-0002": 5,
+    "INV-2026-0003": 7,
+    "INV-2026-0004": 5,
+    "INV-2026-0005": 5,
+    "INV-2026-0006": 5
+  },
+  "defects": [
+    {
+      "invoice_number": "INV-2026-0001",
+      "bol_number": "8847321",
+      "rule_code": "R002"
+    },
+    {
+      "invoice_number": "INV-2026-0001",
+      "bol_number": "8847322",
+      "rule_code": "R002"
+    },
+    {
+      "invoice_number": "INV-2026-0001",
+      "bol_number": "8847323",
+      "rule_code": "R002"
+    },
+    {
+      "invoice_number": "INV-2026-0001",
+      "bol_number": "8847324",
+      "rule_code": "R003"
+    },
+    {
+      "invoice_number": "INV-2026-0001",
+      "bol_number": "8847325",
+      "rule_code": "R003"
+    },
+    {
+      "invoice_number": "INV-2026-0002",
+      "bol_number": "8847326",
+      "rule_code": "R004"
+    },
+    {
+      "invoice_number": "INV-2026-0003",
+      "bol_number": "8847331",
+      "rule_code": "R004"
+    },
+    {
+      "invoice_number": "INV-2026-0003",
+      "bol_number": "8847321",
+      "rule_code": "R005"
+    },
+    {
+      "invoice_number": "INV-2026-0003",
+      "bol_number": "9999999",
+      "rule_code": "R001"
+    },
+    {
+      "invoice_number": "INV-2026-0004",
+      "bol_number": "8847336",
+      "rule_code": "R006"
+    }
+  ],
+  "in_tolerance": [
+    {
+      "invoice_number": "INV-2026-0002",
+      "bol_number": "8847327"
+    },
+    {
+      "invoice_number": "INV-2026-0003",
+      "bol_number": "8847332"
+    }
+  ],
+  "clean_invoices": [
+    "INV-2026-0005",
+    "INV-2026-0006"
+  ],
+  "dispositions": {
+    "APPROVED": 19,
+    "APPROVED_WITH_NOTES": 1,
+    "NEEDS_VERIFICATION": 1,
+    "EXCEPTION": 11
+  },
+  "review_examples": {
+    "warning": "8847329",
+    "low_confidence": "8847328",
+    "misread_net": "8847333"
+  },
+  "voicemails": [
+    {
+      "stem": "driver-1",
+      "transcript": "This is Mike, truck 4412. The rack shorted me about two hundred gallons on BOL 8847321.",
+      "bol_number": "8847321",
+      "gallons_mentioned": "200",
+      "intent": "SHORT_DELIVERY"
+    },
+    {
+      "stem": "driver-2",
+      "transcript": "Delta dispatch here. The terminal corrected the net gallons by hand on BOL 8847328.",
+      "bol_number": "8847328",
+      "gallons_mentioned": null,
+      "intent": "PAPERWORK_CORRECTION"
+    },
+    {
+      "stem": "driver-3",
+      "transcript": "Calling from Calumet. Please verify the temperature on the load ticket on BOL 8847339.",
+      "bol_number": "8847339",
+      "gallons_mentioned": null,
+      "intent": "TEMPERATURE_CHECK"
+    }
+  ]
+}

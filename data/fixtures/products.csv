@@ -1,0 +1,10 @@
+# CARB Table 7.1 CBOB 100.82 and ULSD 100.45. Table 8 demo pathways: plant oils 70 and waste oils 50.
+# https://ww2.arb.ca.gov/sites/default/files/classic/fuels/lcfs/ca-greet/lut.pdf
+# https://ww2.arb.ca.gov/sites/default/files/2026-04/Table%208%20Update.pdf
+# B20 uses the 80/20 volume-weighted demo proxy (0.8 x 100.45 + 0.2 x 70 = 94.36).
+code,name,is_renewable,ci_gco2e_per_mj
+REG,Regular gasoline,false,100.82
+PREM,Premium gasoline,false,100.82
+ULSD,Ultra-low sulfur diesel,false,100.45
+B20,B20 biodiesel,true,94.36
+RD,Renewable diesel,true,50.00
