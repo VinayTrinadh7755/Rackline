@@ -1183,9 +1183,7 @@ def security(url):
 
 
 def source_audit(source):
-    paths = ["docs/extraction-benchmark.md", "docs/webhook.md", "docs/demo-walkthrough.md",
-             "docs/decisions/001-pure-rules.md", "docs/decisions/002-replay-cassettes.md",
-             "docs/decisions/003-sqlite.md"]
+    paths = ["docs/extraction-benchmark.md", "docs/assets/rackline-demo.gif", "LICENSE"]
     def links():
         readme = Path("README.md").read_text(encoding="utf-8")
         refs = re.findall(r"\[[^\]\n]+\]\(([^)\n]+)\)", readme)
