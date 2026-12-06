@@ -1,0 +1,72 @@
+{
+  "sha256": "28fa3c4a484b9c78aed6000faaf643c41dc1ba7bb86f24d56d6e6d827060dc0e",
+  "provider": "fixture",
+  "model": "synthetic-fixture-v1",
+  "latency_ms": 0,
+  "evidence": {
+    "bol_number": {
+      "value": "8847325",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "load_date": {
+      "value": "2026-11-17T14:28:00",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "terminal_name": {
+      "value": "Pasadena Bay Fuel Terminal",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "carrier_name": {
+      "value": "Braxton Fuel Logistics",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "scac": {
+      "value": "BRFL",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "driver_name": {
+      "value": "Drew Garcia",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "truck_number": {
+      "value": "4424",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "product_description": {
+      "value": "Regular gasoline",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "gross_gallons": {
+      "value": "7771.70",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "net_gallons": {
+      "value": "7668.34",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "temperature_f": {
+      "value": "79",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "api_gravity": {
+      "value": "61.2",
+      "confidence": 0.98,
+      "was_corrected": false
+    }
+  },
+  "raw_response": {
+    "origin": "hand-authored simulation from generated ground truth",
+    "fixture_bol": "8847325"
+  }
+}

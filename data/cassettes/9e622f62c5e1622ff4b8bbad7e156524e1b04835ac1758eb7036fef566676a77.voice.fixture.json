@@ -1,0 +1,8 @@
+{
+  "transcript": "Delta dispatch here. The terminal corrected the net gallons by hand on BOL 8847328.",
+  "details": {
+    "intent": "PAPERWORK_CORRECTION",
+    "bol_number": "8847328",
+    "gallons_mentioned": null
+  }
+}

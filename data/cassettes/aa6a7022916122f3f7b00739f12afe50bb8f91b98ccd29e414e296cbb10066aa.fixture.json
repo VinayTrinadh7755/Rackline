@@ -1,0 +1,72 @@
+{
+  "sha256": "aa6a7022916122f3f7b00739f12afe50bb8f91b98ccd29e414e296cbb10066aa",
+  "provider": "fixture",
+  "model": "synthetic-fixture-v1",
+  "latency_ms": 0,
+  "evidence": {
+    "bol_number": {
+      "value": "8847327",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "load_date": {
+      "value": "2026-11-16T08:42:00",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "terminal_name": {
+      "value": "Calumet Transfer Terminal",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "carrier_name": {
+      "value": "Delta Haulage",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "scac": {
+      "value": "DLHM",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "driver_name": {
+      "value": "Elena Doyle",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "truck_number": {
+      "value": "4430",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "product_description": {
+      "value": "Renewable diesel",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "gross_gallons": {
+      "value": "8261.67",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "net_gallons": {
+      "value": "8157.57",
+      "confidence": 0.88,
+      "was_corrected": true
+    },
+    "temperature_f": {
+      "value": "88",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "api_gravity": {
+      "value": "33.8",
+      "confidence": 0.98,
+      "was_corrected": false
+    }
+  },
+  "raw_response": {
+    "origin": "hand-authored simulation from generated ground truth",
+    "fixture_bol": "8847327"
+  }
+}

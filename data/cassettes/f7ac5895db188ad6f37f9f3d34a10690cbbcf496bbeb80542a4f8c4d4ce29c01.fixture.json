@@ -1,0 +1,72 @@
+{
+  "sha256": "f7ac5895db188ad6f37f9f3d34a10690cbbcf496bbeb80542a4f8c4d4ce29c01",
+  "provider": "fixture",
+  "model": "synthetic-fixture-v1",
+  "latency_ms": 0,
+  "evidence": {
+    "bol_number": {
+      "value": "8847338",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "load_date": {
+      "value": "2026-11-20T10:59:00",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "terminal_name": {
+      "value": "Capital River Loading Rack",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "carrier_name": {
+      "value": "Calumet Petroleum Transport",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "scac": {
+      "value": "CLPT",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "driver_name": {
+      "value": "Caleb James",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "truck_number": {
+      "value": "4463",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "product_description": {
+      "value": "Ultra-low sulfur diesel",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "gross_gallons": {
+      "value": "8096.07",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "net_gallons": {
+      "value": "8077.85",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "temperature_f": {
+      "value": "65",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "api_gravity": {
+      "value": "33.8",
+      "confidence": 0.98,
+      "was_corrected": false
+    }
+  },
+  "raw_response": {
+    "origin": "hand-authored simulation from generated ground truth",
+    "fixture_bol": "8847338"
+  }
+}

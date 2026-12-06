@@ -1,0 +1,1 @@
+Extract the reported operational intent, BOL number, and gallons mentioned from the driver transcript. Preserve the exact BOL digits and use a plain decimal string for gallons. Return null for an identifier or quantity when it is missing or ambiguous. Do not guess or recommend an action. Use SHORT_DELIVERY, PAPERWORK_CORRECTION, TEMPERATURE_CHECK, or OTHER.

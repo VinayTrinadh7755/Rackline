@@ -1,0 +1,72 @@
+{
+  "sha256": "28d976e447808d1a0cca0f664f200f0f4ce249a8fa4a619fdd5a36cde6f4e0a3",
+  "provider": "fixture",
+  "model": "synthetic-fixture-v1",
+  "latency_ms": 0,
+  "evidence": {
+    "bol_number": {
+      "value": "8847335",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "load_date": {
+      "value": "2026-11-18T14:38:00",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "terminal_name": {
+      "value": "Calumet Transfer Terminal",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "carrier_name": {
+      "value": "Braxton Fuel Logistics",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "scac": {
+      "value": "BRFL",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "driver_name": {
+      "value": "Drew Garcia",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "truck_number": {
+      "value": "4454",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "product_description": {
+      "value": "Regular gasoline",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "gross_gallons": {
+      "value": "7796.57",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "net_gallons": {
+      "value": "7687.42",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "temperature_f": {
+      "value": "80",
+      "confidence": 0.98,
+      "was_corrected": false
+    },
+    "api_gravity": {
+      "value": "61.2",
+      "confidence": 0.98,
+      "was_corrected": false
+    }
+  },
+  "raw_response": {
+    "origin": "hand-authored simulation from generated ground truth",
+    "fixture_bol": "8847335"
+  }
+}

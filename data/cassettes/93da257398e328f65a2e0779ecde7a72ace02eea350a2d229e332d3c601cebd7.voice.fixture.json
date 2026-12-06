@@ -1,0 +1,8 @@
+{
+  "transcript": "Calling from Calumet. Please verify the temperature on the load ticket on BOL 8847339.",
+  "details": {
+    "intent": "TEMPERATURE_CHECK",
+    "bol_number": "8847339",
+    "gallons_mentioned": null
+  }
+}

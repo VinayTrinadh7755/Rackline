@@ -1,0 +1,8 @@
+{
+  "transcript": "This is Mike, truck 4412. The rack shorted me about two hundred gallons on BOL 8847321.",
+  "details": {
+    "intent": "SHORT_DELIVERY",
+    "bol_number": "8847321",
+    "gallons_mentioned": "200"
+  }
+}

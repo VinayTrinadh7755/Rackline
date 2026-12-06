@@ -5,10 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "rackline"
 version = "0.1.0"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "fastapi", "uvicorn", "jinja2", "python-multipart", "pydantic-settings",
-    "sqlalchemy>=2,<3", "reportlab", "pypdfium2", "Pillow", "numpy",
+    "sqlalchemy>=2.0,<2.1", "reportlab==5.1.3", "pypdfium2==5.15.2", "Pillow==13.0.0", "numpy==2.5.5",
     "anthropic", "openai", "openpyxl", "markdown",
     "pytest", "pytest-cov", "hypothesis", "ruff", "httpx",
 ]
@@ -17,7 +17,7 @@ dependencies = [
 include = ["rackline*"]
 
 [tool.setuptools.package-data]
-rackline = ["templates/*.html", "static/*", "extraction/prompts/*.txt", "generator/assets/*"]
+rackline = ["templates/*.html", "static/*", "extraction/prompts/*.txt", "agent/*.txt"]
 
 [tool.ruff]
 line-length = 110

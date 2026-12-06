@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     data_dir: Path = Path("data")
     replay_source: Literal["anthropic", "openai", "fixture"] = "fixture"
     anthropic_model: str = "claude-sonnet-4-6"
-    openai_model: str = "gpt-4.1-mini"
+    openai_model: str = "gpt-5.4-mini"
     agent_provider: Literal["replay", "openai"] = "replay"
     demo_mode: bool = False
 
