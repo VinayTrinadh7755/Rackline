@@ -1,19 +1,20 @@
 from argparse import ArgumentParser
 from collections import Counter
-from json import loads
 from pathlib import Path
-
-from sqlalchemy import select
 
 from rackline.config import get_settings
 from rackline.db import SessionLocal, init_db
 from rackline.extraction.compare import equal_field
-from rackline.extraction.fixtures import prepare_fixture_replay
 from rackline.extraction.providers import get_provider
+from rackline.extraction.transcribe import ReplayTranscriber, WhisperTranscriber
 from rackline.models import Extraction
 from rackline.services.accept import accept
+from rackline.services.dataset import extract_dataset, read_truth
+from rackline.services.demo import run_demo
 from rackline.services.fixtures import load_fixtures
 from rackline.services.pipeline import ingest
+from rackline.services.reconcile import lock_writes, parse_invoice, reconcile_invoice
+from rackline.services.voice import save_voice
 
 
 def extraction_report(extractions, truth):
@@ -37,52 +38,72 @@ def extraction_report(extractions, truth):
     return matches, total
 
 
-def read_truth(data_dir):
-    return loads((data_dir / "fixtures" / "ground_truth.json").read_text(encoding="utf-8"))
-
-
-def extract_dataset(db, settings, truth, *, promote):
-    root = settings.data_dir
-    if settings.extraction_provider == "replay" and settings.replay_source == "fixture":
-        prepare_fixture_replay(root, truth)
-    provider = get_provider(settings)
-    extractions = [ingest(db, root / "generated" / "bols" / document["filename"], provider, root)
-                   for document in truth["bols"]]
-    if promote:
-        for extraction in extractions:
-            accept(db, extraction)
-    return extractions
+def show_demo(truth, extractions, result):
+    extraction_report(extractions, truth)
+    print(f'\n{"Disposition":25} {"Actual":>6} {"Expected":>9}')
+    for state, expected in truth["dispositions"].items():
+        print(f"{state:25} {result.counts[state]:6} {expected:9}")
+    print(f"Planted defect detection: {result.detected}/{result.expected} ({result.detected / result.expected:.0%})")
+    print(f"False flags on 12 negative controls: {result.controls_flagged}")
+    print(f"Additional critical findings in the scripted extraction-error scenario: {result.extra_critical_findings}")
+    for invoice, bol, rule in result.missed:
+        print(f"Missed {rule}: {invoice}, BOL {bol}")
+    return not (result.missed or result.controls_flagged or result.counts != truth["dispositions"])
 
 
 def main():
     parser = ArgumentParser(description="Run Rackline ledger operations")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("demo", help="Seed and validate the complete keyless demo")
     extraction = commands.add_parser("extract", help="Extract document evidence")
     source = extraction.add_mutually_exclusive_group(required=True)
     source.add_argument("--all", action="store_true")
     source.add_argument("--file", type=Path)
+    extraction.add_argument("--promote", action="store_true", help="Automatically accept high-confidence evidence")
     acceptance = commands.add_parser("accept", help="Accept an extraction as a load")
     acceptance.add_argument("extraction_id", type=int)
     acceptance.add_argument("--reviewer", required=True)
+    reconciliation = commands.add_parser("reconcile", help="Reconcile an invoice CSV")
+    reconciliation.add_argument("invoice", type=Path)
+    transcription = commands.add_parser("transcribe", help="Record a voicemail and its typed intent")
+    transcription.add_argument("source", type=Path)
+    transcription.add_argument("--live", action="store_true", help="Use Whisper and the intent model")
     args = parser.parse_args()
 
     settings = get_settings()
     init_db()
     try:
+        if args.command == "demo":
+            truth, extractions, result = run_demo(settings, SessionLocal)
+            if not show_demo(truth, extractions, result):
+                parser.exit(1, "Rackline: demo reconciliation did not match ground truth\n")
+            return
         with SessionLocal.begin() as db:
+            lock_writes(db)
             load_fixtures(db, settings.data_dir / "fixtures")
             if args.command == "accept":
-                evidence = db.scalar(select(Extraction).where(Extraction.id == args.extraction_id))
-                if evidence is None:
-                    raise ValueError("Extraction does not exist")
-                load = accept(db, evidence, actor=args.reviewer)
+                evidence = db.get(Extraction, args.extraction_id)
+                if evidence is None or not args.reviewer.strip():
+                    raise ValueError("An existing extraction and a named reviewer are required")
+                load = accept(db, evidence, actor=args.reviewer.strip())
                 print(f"Accepted BOL {load.bol_number}")
+            elif args.command == "reconcile":
+                invoice = reconcile_invoice(db, parse_invoice(args.invoice))
+                print(f"Reconciled {invoice.invoice_number}")
+            elif args.command == "transcribe":
+                provider = WhisperTranscriber(settings) if args.live else ReplayTranscriber(
+                    settings.data_dir / "cassettes", "openai" if args.source.suffix.lower() != ".txt" else "fixture",
+                )
+                note = save_voice(db, args.source, provider)
+                print(f"{note.intent} | BOL {note.bol_number or 'unidentified'} | {note.transcript}")
             elif args.all:
                 truth = read_truth(settings.data_dir)
-                extraction_report(extract_dataset(db, settings, truth, promote=False), truth)
+                extraction_report(extract_dataset(db, settings, truth, promote=args.promote), truth)
             else:
-                result = ingest(db, args.file, get_provider(settings), settings.data_dir)
-                print(f"Stored extraction {result.id} ({result.provider})")
+                evidence = ingest(db, args.file, get_provider(settings), settings.data_dir)
+                if args.promote:
+                    accept(db, evidence)
+                print(f"Stored extraction {evidence.id} ({evidence.provider})")
     except (OSError, ValueError) as exc:
         parser.exit(1, f"Rackline: {exc}\n")
 
